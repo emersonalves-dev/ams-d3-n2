@@ -53,6 +53,24 @@ procedência e as limitações (inclusive a contaminação rotulador–projetist
 notebook. Semente da AO1: `20261107`. Intervalo por reamostragem e tamanho de amostra entram depois
 do E3; a página de correlação e causalidade, depois do E4.
 
+## D3 · N2 — protocolo de avaliação e comparação pareada
+
+| Item da N2 | Arquivo |
+|---|---|
+| Protocolo (8 itens + seção obrigatória de unidade experimental e não determinismo) | [`protocolo-avaliacao.md`](protocolo-avaliacao.md) |
+| Comparação pareada executada: McNemar exato, IC da **diferença**, poder, conclusão | [`notebooks/04-comparacao-pareada.ipynb`](notebooks/04-comparacao-pareada.ipynb) |
+| Acertos por caso (uma linha por caso, uma coluna por variante, 0/1) | [`acertos.csv`](acertos.csv) |
+| Contas (McNemar, Newcombe, bootstrap pareado e por conglomerado, tamanho de amostra, maioria) | `src/ams/estatistica.py` + `tests/test_estatistica.py` |
+
+**Conclusão:** B teve 16,7 pontos de acerto a mais que A (53/60 contra 43/60), IC 95% [+7,3; +26,9],
+McNemar exato p = 0,002, n = 60 casos pareados (30 da reserva + 30 simulados por rubrica declarada).
+A diferença não é acaso neste conjunto, e B não foi pior em nenhum caso. Isso **não** permite afirmar
+o ganho na planta: metade dos casos foi vista no desenho da B, e a outra metade foi rotulada por quem a
+desenhou. Decisão: B vira a linha de base **provisória** da D4, até o conjunto de espera da D7.
+
+Para reexecutar: `jupyter nbconvert --to notebook --execute --inplace notebooks/04-comparacao-pareada.ipynb`
+(sem rede, menos de 1 minuto).
+
 ## Como instalar
 
 Python 3.12 ou mais novo e uma chave gratuita do Gemini
